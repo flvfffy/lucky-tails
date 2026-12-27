@@ -10,7 +10,7 @@ discord: https://discord.gg/QCqFHqZEMq
 community: https://www.roblox.com/communities/15620749/DEAR-CUPID#!/about
 twitter: https://twitter.com/flvffy_y
 
-# Each update gets a link like /updates/update-1-holiday-event/
+# Each update gets a link like /updates/update-1/
 permalink: /updates/:title/
 markdown: kramdown
 kramdown:

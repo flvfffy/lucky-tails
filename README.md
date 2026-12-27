@@ -5,15 +5,15 @@ The public update log site for Lucky Tails. Every update is one text file in the
 ## Write a new update
 
 1. Open the `_posts` folder and click **Add file → Create new file**.
-2. Name it `YEAR-MONTH-DAY-update-NUMBER-short-name.md`, for example `2027-01-15-update-2-winter-luck.md`. The date in the name is the date shown on the post.
+2. Name it `YEAR-MONTH-DAY-update-NUMBER.md`, for example `2027-01-15-update-3.md`. The last part becomes the link, so this one ends in `/updates/update-3/`. The date in the name is the date shown on the post.
 3. Paste this at the top and fill it in:
 
    ```
    ---
    layout: post
-   number: 2
+   number: 3
    title: Winter Luck!
-   subtitle: Lucky Tails Update 2, Winter Luck, is out now!
+   subtitle: Lucky Tails Update 3, Winter Luck, is out now!
    ---
 
    A short intro to this update.
