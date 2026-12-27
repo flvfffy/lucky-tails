@@ -41,10 +41,12 @@ h1{font-size:clamp(38px,6vw,52px);margin:12px 0 8px}
 
 .body h2{font-size:clamp(30px,4.5vw,38px);text-align:center;margin-top:44px}
 .body h2::after{content:"";display:block;width:84px;height:5px;border-radius:3px;background:var(--rainbow);margin:12px auto 16px}
-.body h3{font-size:22px;margin:26px 0 6px;color:var(--brown)}
-.body p{margin:8px 0}
+.body h3{font-size:24px;text-align:center;margin:36px 0 8px;color:var(--brown)}
+/* each line you type in a post stays on its own line */
+.body p{margin:8px 0;text-align:center;white-space:pre-line;text-wrap:balance}
+.teaser{max-width:600px;margin:0 auto;text-wrap:balance}
 .body strong{font-weight:800}
-.body ul,.body ol{padding-left:22px;margin:8px 0}
+.body ul,.body ol{padding-left:22px;margin:8px auto;width:fit-content}
 .body li{margin:4px 0}
 .body img{display:block;width:100%;border-radius:14px}
 .body .figure{margin:18px 0}

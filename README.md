@@ -18,9 +18,12 @@ The public update log site for Lucky Tails. Every update is one text file in the
 
    A short intro to this update.
 
-   ## New pets
+   ## New Pets
 
-   - **Pet name**: rarity
+   ### 🥚 Winter Egg
+
+   Say what it is and how to get it!
+   One short line for each idea, with **key words** in bold.
    ```
 
 4. Click **Commit changes**. Your update is live about a minute later, and it shows on the home page because it's the newest.
@@ -32,11 +35,12 @@ To keep a post hidden while you're still writing it, add `published: false` unde
 | You write | You get |
 |---|---|
 | `## New pets` | A big section heading. It's also added to the "In this update" list. |
-| `### Huge pets` | A smaller heading |
+| `### 🥚 Winter Egg` | A smaller heading for one item, with its description under it |
 | `- Item` | A bullet point |
 | `**Golden Pup**` | **Bold text** |
 | `[our Discord](https://discord.gg/QCqFHqZEMq)` | A link |
-| An empty line | A new paragraph |
+| A new line | A new line on the page |
+| An empty line | A bigger gap |
 
 ## Add pictures
 
