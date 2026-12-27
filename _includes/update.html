@@ -1,0 +1,40 @@
+{% assign p = include.post %}
+{% assign words = include.content | number_of_words %}
+{% assign mins = words | divided_by: 200 %}
+{% if mins < 1 %}{% assign mins = 1 %}{% endif %}
+<article class="col post">
+  <header>
+    <a class="tag" href="{{ p.url | relative_url }}"><img src="{{ '/assets/icon.jpg' | relative_url }}" alt="">{{ site.title }} · Update {{ p.number }}</a>
+    <h1>{{ p.title }}</h1>
+    {% if p.subtitle %}<p class="sub">{{ p.subtitle }}</p>{% endif %}
+    <div class="meta">{{ p.date | date: "%B %-d, %Y" }} · {{ mins }} min read</div>
+    <img class="banner" src="{{ p.banner | default: '/assets/banner.jpg' | relative_url }}" alt="">
+  </header>
+
+  <div class="toc" id="toc" hidden><h2>In this update</h2><ol></ol></div>
+
+  <div class="body">{{ include.content }}</div>
+
+  <div class="game">
+    <img src="{{ '/assets/icon.jpg' | relative_url }}" alt="">
+    <div class="info"><div class="fred">{{ site.title }}</div><small>{{ site.tagline }}</small></div>
+    <a class="play" href="{{ site.play_url }}">Play now</a>
+  </div>
+</article>
+
+<div class="col more">
+  {% if p.previous or p.next %}
+  <div class="pn">
+    {% if p.previous %}{% include card.html post=p.previous label="Previous update" %}{% endif %}
+    {% if p.next %}{% include card.html post=p.next label="Next update" %}{% endif %}
+  </div>
+  {% endif %}
+  {% assign others = site.posts | where_exp: "x", "x.url != p.url" %}
+  {% if others.size > 0 %}
+  <h2>More {{ site.title }} updates</h2>
+  <div class="list">
+    {% for o in others limit: 5 %}{% include card.html post=o %}{% endfor %}
+  </div>
+  <p><a href="{{ '/updates/' | relative_url }}"><b>All updates</b></a></p>
+  {% endif %}
+</div>

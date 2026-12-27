@@ -1,0 +1,14 @@
+---
+layout: default
+---
+{% assign latest = site.posts.first %}
+{% if latest %}
+{% include update.html post=latest content=latest.content %}
+{% else %}
+<div class="col empty">
+  <img src="{{ '/assets/icon.jpg' | relative_url }}" alt="">
+  <h1>No updates yet</h1>
+  <p>The first {{ site.title }} update log is on its way. Check back soon!</p>
+  <a class="play" href="{{ site.play_url }}">Play {{ site.title }}</a>
+</div>
+{% endif %}

@@ -1,0 +1,18 @@
+---
+layout: default
+title: All updates
+permalink: /updates/
+---
+<div class="col">
+  <header>
+    <h1>All updates</h1>
+    <p class="sub">Every {{ site.title }} update, newest first.</p>
+  </header>
+  <div class="more">
+    {% if site.posts.size > 0 %}
+    <div class="list">{% for p in site.posts %}{% include card.html post=p %}{% endfor %}</div>
+    {% else %}
+    <p class="note">No updates yet. Check back soon!</p>
+    {% endif %}
+  </div>
+</div>

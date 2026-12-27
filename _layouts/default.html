@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if page.number %}{% capture pagetitle %}Update {{ page.number }}: {{ page.title }} · {{ site.title }}{% endcapture %}{% elsif page.title %}{% capture pagetitle %}{{ page.title }} · {{ site.title }}{% endcapture %}{% else %}{% capture pagetitle %}{{ site.title }} updates{% endcapture %}{% endif %}
+<title>{{ pagetitle | strip }}</title>
+<meta name="description" content="{{ page.subtitle | default: site.description | escape }}">
+<meta property="og:title" content="{{ pagetitle | strip | escape }}">
+<meta property="og:description" content="{{ page.subtitle | default: site.description | escape }}">
+<meta property="og:image" content="{{ page.banner | default: '/assets/banner.jpg' | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ '/assets/icon.jpg' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="{{ '/' | relative_url }}"><img src="{{ '/assets/icon.jpg' | relative_url }}" alt="">{{ site.title }}</a>
+  <div class="links">
+    <a href="{{ '/updates/' | relative_url }}"{% if page.url == '/updates/' %} aria-current="page"{% endif %}>All updates</a>
+    {% if site.discord %}<a href="{{ site.discord }}">Discord</a>{% endif %}
+    {% if site.community %}<a href="{{ site.community }}">Community</a>{% endif %}
+    {% if site.twitter %}<a href="{{ site.twitter }}">Twitter</a>{% endif %}
+  </div>
+  <a class="play" href="{{ site.play_url }}">Play</a>
+</div></nav>
+
+<main>{{ content }}</main>
+
+<footer><div class="in">
+  <span>© {{ site.time | date: "%Y" }} {{ site.title }} · made by {{ site.author }}</span><span class="sp"></span>
+  {% if site.discord %}<a href="{{ site.discord }}">Discord</a>{% endif %}
+  {% if site.community %}<a href="{{ site.community }}">Roblox community</a>{% endif %}
+  {% if site.twitter %}<a href="{{ site.twitter }}">Twitter</a>{% endif %}
+  <a href="#">Back to top</a>
+</div></footer>
+
+<script>
+{
+  // Pictures written as /assets/images/... work wherever the site lives
+  const base = "{{ site.baseurl }}";
+  document.querySelectorAll('.body img').forEach(img => {
+    const src = img.getAttribute('src') || '';
+    if (base && src.startsWith('/') && !src.startsWith(base + '/')) img.src = base + src;
+    // Show the picture's description as a caption
+    if (img.alt && img.parentElement.tagName === 'P' && img.parentElement.childNodes.length === 1) {
+      const cap = document.createElement('span');
+      cap.className = 'caption';
+      cap.textContent = img.alt;
+      img.parentElement.classList.add('figure');
+      img.parentElement.append(cap);
+    }
+  });
+  // "In this update" list, built from the ## headings
+  const toc = document.getElementById('toc');
+  if (toc) {
+    const hs = [...document.querySelectorAll('.body h2[id]')];
+    if (hs.length > 1) {
+      const ol = toc.querySelector('ol');
+      hs.forEach(h => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent;
+        li.append(a);
+        ol.append(li);
+      });
+      toc.hidden = false;
+    }
+  }
+}
+</script>
+</body>
+</html>

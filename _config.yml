@@ -1,0 +1,21 @@
+# Lucky Tails update log settings
+title: Lucky Tails
+description: Patch notes and update logs for Lucky Tails on Roblox.
+tagline: Hatch, collect and level up your lucky pets!
+author: flvfffy
+
+# Your links
+play_url: https://www.roblox.com/games/114024291994350
+discord: https://discord.gg/QCqFHqZEMq
+community: https://www.roblox.com/communities/15620749/DEAR-CUPID#!/about
+twitter: https://twitter.com/flvffy_y
+
+# Each update gets a link like /updates/update-1-holiday-event/
+permalink: /updates/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+
+exclude:
+  - README.md
